@@ -6,10 +6,9 @@
 <title>KidneyCare Companion</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f7f6;--sf:#fff;--ink:#0d2b2e;--mute:#5b7276;--line:#dbe5e4;--brand:#0f766e;--bi:#fff;--ok:#15803d;--okb:#dcfce7;--warn:#b45309;--warnb:#fef3c7;--bad:#b91c1c;--badb:#fee2e2;--fs:16px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f4f7f6;--sf:#fff;--ink:#0d2b2e;--mute:#5b7276;--line:#dbe5e4;--brand:#0f766e;--bi:#fff;--ok:#15803d;--okb:#dcfce7;--warn:#b45309;--warnb:#fef3c7;--bad:#b91c1c;--badb:#fee2e2;--fs:16px;box-sizing:border-box}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#08171a;--sf:#0f2428;--ink:#e6f2f1;--mute:#8fb0b2;--line:#1d3a3e;--brand:#2dd4bf;--bi:#042f2e;--ok:#4ade80;--okb:#0f3a22;--warn:#fbbf24;--warnb:#3b2a08;--bad:#f87171;--badb:#451a1a}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#08171a;--sf:#0f2428;--ink:#e6f2f1;--mute:#8fb0b2;--line:#1d3a3e;--brand:#2dd4bf;--bi:#042f2e;--ok:#4ade80;--okb:#0f3a22;--warn:#fbbf24;--warnb:#3b2a08;--bad:#f87171;--badb:#451a1a}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.5 Figtree,system-ui,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
 h1,h2,h3,h4{margin:0}
@@ -26,4 +25,209 @@ button:hover{border-color:var(--brand)}button:focus-visible,input:focus-visible,
 .pri{background:var(--brand);color:var(--bi);border-color:var(--brand)}.wide{width:100%}
 .sm{padding:5px 10px;font-size:.85em}
 input,select,textarea{font:inherit;width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:4px 0 10px}
-label{font-weight:500;font-size:.9em;display
+label{font-weight:500;font-size:.9em;display:block}
+input[type=checkbox]{width:20px;height:20px;margin:0}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:700;font-size:.8em}
+.ok{background:var(--okb);color:var(--ok)}.warn{background:var(--warnb);color:var(--warn)}.bad{background:var(--badb);color:var(--bad)}.none{background:var(--line);color:var(--mute)}
+header{background:var(--sf);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header .in{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:1.1em}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:1040px;margin:0 auto;padding:0 16px}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 14px;color:var(--mute);white-space:nowrap}
+nav button.on{color:var(--brand);border-color:var(--brand)}
+.ring{--p:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--rc,var(--brand)) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring div{width:92px;height:92px;border-radius:50%;background:var(--sf);display:grid;place-items:center;font-size:2rem}
+.big{font-size:3.2rem;line-height:1}
+.rb{position:relative;height:10px;border-radius:9px;background:var(--line);margin:14px 0 4px}
+.rb .band{position:absolute;top:0;bottom:0;background:var(--ok);opacity:.35;border-radius:9px}
+.rb .mk{position:absolute;top:-4px;width:6px;height:18px;margin-left:-3px;border-radius:3px;background:var(--ink)}
+.rbl{display:flex;justify-content:space-between;font-size:.75em;color:var(--mute)}
+canvas{width:100%;height:150px;display:block}
+table{width:100%;border-collapse:collapse;font-size:.9em}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:start}th{color:var(--mute);font-weight:500}
+.tbl{overflow-x:auto}
+.chk{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:11px;margin:7px 0;cursor:pointer}
+.cups{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.cup{width:34px;height:42px;border-radius:4px 4px 10px 10px;border:2px solid var(--brand);background:none;padding:0}.cup.f{background:var(--brand)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;justify-content:center;align-items:flex-start;padding:20px;overflow:auto;z-index:50}.modal.open{display:flex}
+.box{background:var(--sf);border-radius:14px;padding:22px;max-width:560px;width:100%}
+#cd{position:fixed;inset:0;z-index:100;background:var(--brand);color:var(--bi);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#cd.open{display:flex}
+#cdn{font-size:clamp(9rem,36vw,22rem);line-height:1;font-family:Fraunces,Georgia,serif;font-weight:600}
+#cdp{font-size:clamp(1.3rem,4vw,2.2rem);font-weight:700;margin:8px 0}
+#cdb{width:min(560px,86%);height:12px;border-radius:9px;background:rgba(0,0,0,.2);overflow:hidden;margin:18px 0}#cdb i{display:block;height:100%;width:0;background:var(--bi)}
+#cd button{background:transparent;color:var(--bi);border-color:var(--bi);margin:6px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;z-index:120;display:none;max-width:90%}
+.hide{display:none!important}
+li{margin:4px 0}
+</style>
+</head>
+<body>
+<div id="login" class="wrap" style="max-width:480px;padding-top:48px">
+<div class="card" style="text-align:center">
+<div style="font-size:3rem">💧</div>
+<div class="mute" style="margin-top:10px">One drop of blood. A clearer view of your kidneys.</div><h1 class="serif" style="font-size:1.9rem;margin:8px 0 4px" data-i="welcome">Welcome back</h1>
+<p class="mute" data-i="loginSub">Sign in to see your kidney dashboard.</p>
+<div style="text-align:start">
+<label><span data-i="yourName">Your name</span><input id="aN" placeholder="Ahmed"></label>
+<label>Email<input id="aE" value="demo@kidney.com" autocomplete="username"></label>
+<label><span data-i="password">Password</span><input id="aP" type="password" value="123456" autocomplete="current-password"></label>
+</div>
+<button class="pri wide" data-act="login" data-i="login">Sign in</button>
+<button class="wide" style="margin-top:8px" data-act="create" data-i="create">Create account</button>
+<p class="mute">Demo account: demo@kidney.com / 123456. Accounts are stored only in this browser.</p>
+<p id="aErr" style="color:var(--bad);font-weight:700;margin:0"></p>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="sm" data-act="music">♪ Music: off</button><button class="sm" data-act="lang">EN / عربي</button><button class="sm" data-act="theme" data-i="theme">Theme</button></div>
+</div>
+</div>
+
+<div id="app" class="hide">
+<header><div class="in">
+<div class="brand">💧 KidneyCare Companion</div>
+<div class="row"><span class="badge none" id="conn">● Disconnected</span><button class="sm" data-act="lang">EN / عربي</button><button class="sm" data-act="theme" data-i="theme">Theme</button><button class="sm" data-act="music">♪ Music: off</button><button class="sm" data-act="font">A+</button><button class="sm" data-act="settings" data-i="settings">Settings</button><button class="sm" data-act="report" data-i="report">Doctor report</button><button class="sm" data-act="logout" data-i="logout">Log out</button></div>
+</div>
+<nav id="nav"><button data-tab="ov" class="on" data-i="tOv">Overview</button><button data-tab="hi" data-i="tHi">History</button><button data-tab="ca" data-i="tCa">Care plan</button><button data-tab="jo" data-i="tJo">Journal</button></nav>
+</header>
+<main class="wrap">
+<p class="mute" style="margin:12px 0 0" data-i="disc">For tracking and education only. This is not a diagnosis.</p>
+<section id="t-ov">
+<div class="card row" style="gap:24px">
+<div class="ring" id="ring"><div class="num" id="score">--</div></div>
+<div style="flex:1;min-width:220px"><div class="mute"><span data-i="hi">Hello</span>, <b id="uName">Ahmed</b></div><h2 class="serif" style="font-size:1.8rem" id="overall">--</h2><p class="mute" id="overallTxt" style="margin:4px 0 0"></p></div>
+</div>
+<div class="card">
+<div class="row sp"><h3 data-i="dev">ESP32 device</h3><span class="mute" id="count"></span></div>
+<p class="mute" data-i="devSub">Results come only from your device, so there are no typing mistakes. Each test takes 60 seconds and one drop of blood.</p>
+<div class="g3" style="margin-top:8px"><button data-act="connect" data-i="connect">Connect via WiFi</button><button class="pri" data-act="start" data-i="start">Start 60-second test</button><button data-act="demo" data-i="demo">Instant demo reading</button></div>
+<p class="mute" style="margin-bottom:0">Last message: <code id="lastMsg">none</code> · Expected: <code>{"urea":32,"creatinine":1.1}</code></p>
+</div>
+<div class="g2">
+<div class="card"><div class="row sp"><b data-i="urea">Urea</b><span class="badge none" id="uB">--</span></div><div class="num big"><span id="uV">--</span> <small class="mute" style="font-size:1rem">mg/dL</small></div><div id="uBar"></div><p class="mute" id="uEx" style="margin-bottom:0"></p></div>
+<div class="card"><div class="row sp"><b data-i="creat">Creatinine</b><span class="badge none" id="cB">--</span></div><div class="num big"><span id="cV">--</span> <small class="mute" style="font-size:1rem">mg/dL</small></div><div id="cBar"></div><p class="mute" id="cEx" style="margin-bottom:0"></p></div>
+</div>
+<div class="card"><div class="row sp"><h3>eGFR</h3><span class="badge none" id="gB">--</span></div><div class="num big" id="gV">--</div><p class="mute" id="gEx" style="margin-bottom:0">mL/min/1.73 m² · CKD-EPI 2021</p></div>
+<div class="g2"><div class="card"><b data-i="urea">Urea</b> <span class="mute" data-i="trend">trend</span><canvas id="ch1"></canvas></div><div class="card"><b data-i="creat">Creatinine</b> <span class="mute" data-i="trend">trend</span><canvas id="ch2"></canvas></div></div>
+</section>
+<section id="t-hi" class="hide">
+<div class="card"><div class="row sp"><h3 data-i="tHi">History</h3><div class="row"><button class="sm" data-act="csv" data-i="copyCsv">Copy as CSV</button><button class="sm" data-act="clear" data-i="clear">Clear all</button></div></div>
+<div class="tbl"><table><thead><tr><th data-i="date">Date</th><th data-i="urea">Urea</th><th data-i="creat">Creatinine</th><th>eGFR</th><th></th></tr></thead><tbody id="hist"></tbody></table></div><p class="mute" id="histEmpty"></p></div>
+<div class="g3" id="stats"></div>
+</section>
+<section id="t-ca" class="hide">
+<div class="card"><h3 data-i="routine">Routine for your latest reading</h3><p id="routine" class="mute"></p></div>
+<div class="g2">
+<div class="card"><h3 data-i="water">Water today</h3><p class="mute" id="waterPlan"></p><div class="cups" id="cups"></div><b><span id="wN">0</span> / 8</b></div>
+<div class="card"><h3 data-i="checklist">Daily checklist</h3><div id="checks"></div><b><span id="dN">0</span> / 5</b></div>
+</div>
+<div class="g2">
+<div class="card"><h3 data-i="eat">Eat this</h3><ul><li>Foul, lentils: moderate portions</li><li>Salad, cucumber</li><li>Watermelon: small portion</li><li>Chicken: palm-sized</li></ul></div>
+<div class="card"><h3 data-i="limit">Limit</h3><ul><li>Processed meat, salty cheese</li><li>Instant noodles</li><li>Soda</li><li>Too much red meat or creatine</li></ul></div>
+</div>
+<div class="card"><h3 data-i="meds">Medicine reminders</h3>
+<div class="row"><input id="mN" placeholder="Medicine name" style="flex:2;margin:0"><input id="mT" type="time" value="09:00" style="flex:1;margin:0"><button class="pri" data-act="addMed" data-i="add">Add</button></div><div id="medList" style="margin-top:10px"></div></div>
+</section>
+<section id="t-jo" class="hide">
+<div class="card"><h3 data-i="journal">How do you feel today?</h3>
+<div class="row" id="sym"></div>
+<textarea id="jNote" rows="3" placeholder="Notes (food, exercise, sleep…)" style="margin-top:12px"></textarea>
+<button class="pri" data-act="addJ" data-i="save">Save entry</button></div>
+<div id="jList"></div>
+</section>
+<div class="card" style="background:var(--warnb);color:var(--warn)"><b data-i="talk">Talk to your doctor.</b> <span data-i="talkTxt">If a result is Very high or you feel very unwell, get care right away. Do not change medicines or fluids on your own.</span></div>
+</main>
+</div>
+<div id="sM" class="modal"><div class="box"><h2 data-i="settings">Settings</h2>
+<label><span data-i="pName">Patient name</span><input id="sName"></label><label><span data-i="age">Age</span><input id="sAge" type="number" min="1" max="120"></label>
+<label><span data-i="sex">Sex</span><select id="sSex"><option value="male">Male</option><option value="female">Female</option></select></label>
+<label class="row"><input type="checkbox" id="sFl"> <span data-i="fluid">I have a doctor-set fluid limit</span></label>
+<label class="row"><input type="checkbox" id="sNo"> <span data-i="remind">Medicine reminders</span></label>
+<button class="pri wide" data-act="saveSet" data-i="saveClose">Save and close</button></div></div>
+<div id="rM" class="modal"><div class="box"><h2 data-i="report">Doctor report</h2><pre id="rBody" style="white-space:pre-wrap;font:inherit;background:var(--bg);padding:12px;border-radius:10px;border:1px solid var(--line)"></pre>
+<div class="row"><button class="pri" data-act="copyRep" data-i="copy">Copy report</button><button data-act="closeR" data-i="close">Close</button></div></div></div>
+<div id="cd" role="alertdialog" aria-live="polite"><div id="cdp">--</div><div id="cdn">60</div><div id="cdb"><i></i></div><div class="mute" style="color:inherit" id="cdh"></div>
+<div><button data-act="cdSkip" data-i="skip">Skip to result (demo)</button><button data-act="cdCancel" data-i="cancel">Cancel test</button></div></div>
+<div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),today=()=>new Date().toISOString().slice(0,10);
+// --- THINGSPEAK - READ ONLY - WiFi ---
+const THINGSPEAK_CHANNEL_ID = 3610771;
+const THINGSPEAK_READ_KEY = "5PKGNV67X28PJF6T";
+async function fetchThingSpeak(){
+  try{
+    const url = `https://api.thingspeak.com/channels/${THINGSPEAK_CHANNEL_ID}/feeds/last.json?api_key=${THINGSPEAK_READ_KEY}`;
+    const res = await fetch(url);
+    const j = await res.json();
+    if(j.field1 && j.field2){
+      receive(j.field1, j.field2, JSON.stringify(j));
+      setConn(true,'ThingSpeak WiFi');
+      toast('Got latest reading from ThingSpeak.');
+      return true;
+    } else { toast('ThingSpeak has no data yet. Do a test first.'); return false; }
+  }catch(e){ toast('Could not reach ThingSpeak. Check internet.'); return false; }
+}
+const D=()=>({lang:'en',theme:'',user:null,name:'Ahmed',age:45,sex:'male',fluid:false,notif:true,readings:[],checks:{},water:0,day:today(),meds:[],journal:[],fs:16,music:true});
+let S;try{S=Object.assign(D(),JSON.parse(localStorage.getItem('kc2')||'{}'))}catch(e){S=D()}
+if(S.day!==today()){S.checks={};S.water=0;S.day=today()}
+const save=()=>{try{localStorage.setItem('kc2',JSON.stringify(S))}catch(e){}};
+const acc=()=>{try{return JSON.parse(localStorage.getItem('kc2acc')||'[]')}catch(e){return[]}};
+const T={en:{welcome:'Welcome back',loginSub:'Sign in to see your kidney dashboard.',yourName:'Your name',password:'Password',login:'Sign in',create:'Create account',theme:'Theme',settings:'Settings',report:'Doctor report',logout:'Log out',tOv:'Overview',tHi:'History',tCa:'Care plan',tJo:'Journal',disc:'For tracking and education only. This is not a diagnosis.',hi:'Hello',dev:'ESP32 device',devSub:'Results come only from your device, so there are no typing mistakes. Each test takes 60 seconds and one drop of blood.',connect:'Connect via WiFi',start:'Start 60-second test',demo:'Instant demo reading',urea:'Urea',creat:'Creatinine',trend:'trend',copyCsv:'Copy as CSV',clear:'Clear all',date:'Date',routine:'Routine for your latest reading',water:'Water today',checklist:'Daily checklist',eat:'Eat this',limit:'Limit',meds:'Medicine reminders',add:'Add',journal:'How do you feel today?',save:'Save entry',talk:'Talk to your doctor.',talkTxt:'If a result is Very high or you feel very unwell, get care right away. Do not change medicines or fluids on your own.',pName:'Patient name',age:'Age',sex:'Sex',fluid:'I have a doctor-set fluid limit',remind:'Medicine reminders',saveClose:'Save and close',copy:'Copy report',close:'Close',skip:'Skip to result (demo)',cancel:'Cancel test',Stable:'Stable',High:'High',Low:'Low','Very High':'Very high',noData:'No data',chk:['Drank water as planned','Ate a balanced meal','Took medicines as prescribed','Walked 20 minutes','Rested and avoided heavy strain'],sym:['Tired','Swelling','Nausea','Itching','Headache','Feeling well'],ph:['Apply one drop of blood to the strip','Reaction in progress. Keep the device still.','Reading the sensor…'],h:'Do not remove the strip until the timer ends.',okT:'Both values are in the usual range. Keep a steady routine.',wT:'Higher than usual. Follow your routine and re-test in 24 hours.',lT:'Lower than usual. Eat enough food and avoid over-hydrating.',bT:'A result is well outside the usual range. Contact your doctor soon.',sOk:'Stable',sW:'Watch',sB:'See a doctor soon',empty:'No readings yet. Connect your device and start a test.'},
+ar:{welcome:'أهلاً بعودتك',loginSub:'سجّل الدخول لعرض لوحة الكلى.',yourName:'اسمك',password:'كلمة المرور',login:'دخول',create:'إنشاء حساب',theme:'المظهر',settings:'الإعدادات',report:'تقرير الطبيب',logout:'خروج',tOv:'نظرة عامة',tHi:'السجل',tCa:'خطة الرعاية',tJo:'اليوميات',disc:'للمتابعة والتوعية فقط، وليس تشخيصاً.',hi:'مرحباً',dev:'جهاز ESP32',devSub:'النتائج تأتي من الجهاز فقط لتجنب أخطاء الكتابة. الفحص ٦٠ ثانية وقطرة دم واحدة.',connect:'اتصال واي فاي',start:'ابدأ فحص ٦٠ ثانية',demo:'قراءة تجريبية فورية',urea:'اليوريا',creat:'الكرياتينين',trend:'الاتجاه',copyCsv:'نسخ CSV',clear:'مسح الكل',date:'التاريخ',routine:'روتين لآخر قراءة',water:'ماء اليوم',checklist:'قائمة اليوم',eat:'كُل هذا',limit:'قلّل',meds:'تذكير الأدوية',add:'إضافة',journal:'كيف تشعر اليوم؟',save:'حفظ',talk:'تحدث مع طبيبك.',talkTxt:'إذا كانت النتيجة مرتفعة جداً أو شعرت بتعب شديد فاطلب الرعاية فوراً. لا تغيّر الأدوية أو السوائل بنفسك.',pName:'اسم المريض',age:'العمر',sex:'الجنس',fluid:'لدي حد سوائل من الطبيب',remind:'تذكير الأدوية',saveClose:'حفظ وإغلاق',copy:'نسخ التقرير',close:'إغلاق',skip:'تخطي للنتيجة (تجريبي)',cancel:'إلغاء الفحص',Stable:'مستقر',High:'مرتفع',Low:'منخفض','Very High':'مرتفع جداً',noData:'لا بيانات',chk:['شربت الماء','أكلت وجبة متوازنة','أخذت الأدوية','مشيت ٢٠ دقيقة','استرحت'],sym:['تعب','تورم','غثيان','حكة','صداع','أشعر بخير'],ph:['ضع قطرة دم على الشريحة','التفاعل جارٍ. أبقِ الجهاز ثابتاً.','جارٍ قراءة المستشعر…'],h:'لا تُزل الشريحة قبل انتهاء المؤقت.',okT:'القيمتان ضمن المعدل المعتاد. حافظ على روتينك.',wT:'أعلى من المعتاد. اتبع الروتين وأعد الفحص بعد ٢٤ ساعة.',lT:'أقل من المعتاد. كُل بشكل كافٍ ولا تفرط في الماء.',bT:'نتيجة بعيدة عن المعدل. تواصل مع طبيبك قريباً.',sOk:'مستقر',sW:'تابع',sB:'راجع الطبيب قريباً',empty:'لا قراءات بعد. اتصل بالجهاز وابدأ فحصاً.'}};
+const t=k=>(T[S.lang]||T.en)[k]??T.en[k]??k;
+let conn=false,dev=null,rx=null,real=false,tab='ov',cdT=null,toastT=null;
+function toast(m){const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',3500)}
+function applyI(){document.querySelectorAll('[data-i]').forEach(e=>{const v=t(e.dataset.i);if(v!==e.dataset.i)e.textContent=v});document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';document.documentElement.lang=S.lang}
+function applyTheme(){S.theme?document.documentElement.setAttribute('data-theme',S.theme):document.documentElement.removeAttribute('data-theme');document.documentElement.style.setProperty('--fs',S.fs+'px')}
+const dark=()=>S.theme?S.theme=='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h)+s.charCodeAt(i);return 'h'+(h>>>0).toString(16)};
+function finish(n,e){S.user=e;S.name=n;save();enter()}
+function doLogin(){const e=$('aE').value.trim().toLowerCase(),p=$('aP').value;if(e=='demo@kidney.com'&&p=='123456')return finish($('aN').value.trim()||'Ahmed',e);const f=acc().find(a=>a.email==e&&a.hash==hash(p));if(!f){$('aErr').textContent='Email or password is not correct.';return}finish(f.name,f.email)}
+function doCreate(){const n=$('aN').value.trim(),e=$('aE').value.trim().toLowerCase(),p=$('aP').value;if(!n||!e||p.length<6){$('aErr').textContent='Enter your name, an email and a password of 6+ characters.';return}const a=acc();if(a.find(x=>x.email==e)){$('aErr').textContent='This account exists. Please sign in.';return}a.push({name:n,email:e,hash:hash(p)});try{localStorage.setItem('kc2acc',JSON.stringify(a))}catch(x){}finish(n,e)}
+function enter(){$('login').classList.add('hide');$('app').classList.remove('hide');$('uName').textContent=S.name;render()}
+const rng=()=>S.sex=='female'?[0.5,1.0]:[0.6,1.2];
+function clsU(v){return v<15?['Low','warn']:v<=40?['Stable','ok']:v<=60?['High','warn']:['Very High','bad']}
+function clsC(v){const[l,h]=rng();return v<l?['Low','warn']:v<=h?['Stable','ok']:v<=2?['High','warn']:['Very High','bad']}
+function egfr(c){const f=S.sex=='female',k=f?.7:.9,a=f?-.241:-.302,r=c/k;let e=142*Math.pow(Math.min(r,1),a)*Math.pow(Math.max(r,1),-1.2)*Math.pow(.9938,S.age||45);return f?e*1.012:e}
+function stage(e){return e>=90?['G1','ok']:e>=60?['G2','ok']:e>=45?['G3a','warn']:e>=30?['G3b','warn']:e>=15?['G4','bad']:['G5','bad']}
+const bar=(v,m,l,h)=>{const p=x=>Math.min(100,x/m*100);return '<div class="rb"><i class="band" style="left:'+p(l)+'%;width:'+(p(h)-p(l))+'%"></i><b class="mk" style="left:'+p(v)+'%"></b></div><div class="rbl"><span>0</span><span>'+l+'–'+h+'</span><span>'+m+'</span></div>'};
+function receive(u,c,raw){u=+u;c=+c;if(!(u>0&&c>0)){toast('Invalid device message');return}$('lastMsg').textContent=raw||'{"urea":'+u+',"creatinine":'+c+'}';S.readings.unshift({u,c,ts:new Date().toISOString()});S.readings=S.readings.slice(0,200);save();go('ov');render();const w=clsU(u)[1]=='bad'||clsC(c)[1]=='bad';toast(w?'Result is well outside the usual range. Contact your doctor soon.':'New reading saved.')}
+function onMsg(s){try{const j=JSON.parse(s);receive(j.urea,j.creatinine,s)}catch(e){}}
+async function connect(){ setConn(true,'ThingSpeak WiFi'); await fetchThingSpeak(); }
+function setConn(v,n){conn=v;const b=$('conn');b.textContent=v?'● '+n:'● Disconnected';b.className='badge '+(v?'ok':'none')}
+const rnd=()=>[+(28+Math.random()*30).toFixed(1),+(.8+Math.random()*.9).toFixed(2)];
+function startTest(){if(!conn){toast('Connect your ESP32 first.');return}const end=Date.now()+60000;$('cd').classList.add('open');$('cdh').textContent=t('h');cdT=setInterval(()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));$('cdn').textContent=left;$('cdb').firstChild.style.width=((60-left)/60*100)+'%';$('cdp').textContent=left>50?t('ph')[0]:left>12?t('ph')[1]:t('ph')[2];document.title=left+'s · KidneyCare';if(left<=0)endTest(true)},200)}
+function endTest(ok){clearInterval(cdT);$('cd').classList.remove('open');document.title='KidneyCare Companion';if(ok){try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();o.stop(a.currentTime+.4);navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}if(real){toast('Waiting for the device result…')}else{const[u,c]=rnd();receive(u,c)}}else{toast('Test cancelled.')}}
+function spark(id,key,max,lo,hi,col){const c=$(id);if(!c||!c.offsetWidth)return;const d=devicePixelRatio||1,W=c.offsetWidth,H=150;c.width=W*d;c.height=H*d;const g=c.getContext('2d');g.scale(d,d);const st=getComputedStyle(document.documentElement),mute=st.getPropertyValue('--mute'),ok=st.getPropertyValue('--ok');const y=v=>H-16-(Math.min(v,max)/max)*(H-32);g.globalAlpha=.15;g.fillStyle=ok;g.fillRect(0,y(hi),W,y(lo)-y(hi));g.globalAlpha=1;g.fillStyle=mute;g.font='11px Figtree,sans-serif';g.fillText(lo+'–'+hi,6,y(hi)-4);const data=[...S.readings].reverse().slice(-10);if(!data.length){g.fillText(t('noData'),W/2-24,H/2);return}const x=i=>16+i*((W-32)/Math.max(1,data.length-1));g.strokeStyle=col;g.lineWidth=2.5;g.beginPath();data.forEach((r,i)=>i?g.lineTo(x(i),y(r[key])):g.moveTo(data.length==1?W/2:x(i),y(r[key])));g.stroke();g.fillStyle=col;data.forEach((r,i)=>{g.beginPath();g.arc(data.length==1?W/2:x(i),y(r[key]),4,0,7);g.fill()})}
+function setB(id,k,c){const e=$(id);e.textContent=t(k);e.className='badge '+c}
+function render(){const L=S.readings[0],[cl,ch]=rng();$('count').textContent='';
+if(L){const[ul,uc]=clsU(L.u),[cL,cc]=clsC(L.c),e=egfr(L.c),[sg,sc]=stage(e);$('uV').textContent=L.u;$('cV').textContent=L.c;setB('uB',ul,uc);setB('cB',cL,cc);$('uBar').innerHTML=bar(L.u,100,15,40);$('cBar').innerHTML=bar(L.c,3,cl,ch);$('uEx').textContent=ul=='High'||ul=='Very High'?'High urea can mean dehydration, a high-protein diet, or extra strain.':ul=='Low'?'Low urea can mean low protein intake or too much water.':'Urea is in the usual range.';$('cEx').textContent=cL=='High'||cL=='Very High'?'High creatinine can mean slower filtering, dehydration, or hard exercise before the test.':cL=='Low'?'Low creatinine can mean low muscle mass.':'Creatinine is in the usual range.';$('gV').textContent=Math.round(e);setB('gB','Stable',sc);$('gB').textContent='Stage '+sg;let o,tx,sc2,rc,w=S.fluid?'Follow your doctor’s fluid limit.':'About 8 cups (2 L) if your doctor allows.',f;if(ul=='Very High'||cL=='Very High'){o=t('sB');tx=t('bT');sc2=45;rc='var(--bad)';w='Follow your doctor’s fluid limit.'}else if(ul=='High'||cL=='High'){o=t('sW');tx=t('wT');sc2=68;rc='var(--warn)';w+=' Less salt and less protein today.'}else if(ul=='Low'||cL=='Low'){o=t('sW');tx=t('lT');sc2=72;rc='var(--warn)'}else{o=t('sOk');tx=t('okT');sc2=92;rc='var(--ok)'}$('overall').textContent=o;$('overallTxt').textContent=tx;$('score').textContent=sc2;const r=$('ring');r.style.setProperty('--p',sc2);r.style.setProperty('--rc',rc);$('waterPlan').textContent=w;f=ul=='High'?'Urea is high: lower protein today, add vegetables, cucumber and watermelon, and cut salt.':cL=='High'?'Creatinine is high: limit red meat, avoid creatine supplements, skip heavy exercise before tests, and keep salt low.':(ul=='Low'||cL=='Low')?'A value is low: eat enough protein (egg, chicken, foul) and do not skip meals.':'Stable: balanced meals with vegetables, normal protein, and rice or bread. Avoid soda.';$('routine').textContent=f+' Daily flow: wake, 1–2 cups of water, balanced breakfast, 20-minute walk, light lunch, rest, light dinner, early sleep.'}
+else{$('waterPlan').textContent=S.fluid?'Follow your doctor’s fluid limit.':'About 8 cups (2 L) if your doctor allows.';$('routine').textContent=t('empty');$('overall').textContent='--';$('overallTxt').textContent=t('empty');$('uBar').innerHTML=bar(0,100,15,40);$('cBar').innerHTML=bar(0,3,cl,ch)}
+$('hist').innerHTML=S.readings.map((r,i)=>'<tr><td>'+new Date(r.ts).toLocaleString()+'</td><td>'+r.u+'</td><td>'+r.c+'</td><td>'+Math.round(egfr(r.c))+'</td><td><button class="sm" data-act="del" data-i2="'+i+'">✕</button></td></tr>').join('');
+$('histEmpty').textContent=S.readings.length?'':t('empty');const n=S.readings.length,av=k=>n?(S.readings.reduce((a,r)=>a+r[k],0)/n):0;$('stats').innerHTML=[['Readings',n],['Avg urea',n?av('u').toFixed(1):'--'],['Avg creatinine',n?av('c').toFixed(2):'--']].map(x=>'<div class="card"><div class="mute">'+x[0]+'</div><div class="num big">'+x[1]+'</div></div>').join('');
+$('checks').innerHTML=t('chk').map((c,i)=>'<label class="chk"><input type="checkbox" data-chk="'+i+'" '+(S.checks[i]?'checked':'')+'> '+c+'</label>').join('');$('dN').textContent=Object.values(S.checks).filter(Boolean).length;
+$('cups').innerHTML=Array.from({length:8},(_,i)=>'<button class="cup '+(i<S.water?'f':'')+'" data-act="cup" data-i2="'+(i+1)+'"></button>').join('');$('wN').textContent=S.water;
+$('medList').innerHTML=S.meds.length?S.meds.map((m,i)=>'<div class="row sp chk" style="cursor:default"><span><b>'+esc(m.n)+'</b> · '+m.t+'</span><button class="sm" data-act="delMed" data-i2="'+i+'">✕</button></div>').join(''):'<p class="mute">No reminders yet.</p>';
+$('sym').innerHTML=t('sym').map((s,i)=>'<label class="chk" style="margin:0"><input type="checkbox" data-sym="'+i+'"> '+s+'</label>').join('');
+$('jList').innerHTML=S.journal.map((j,i)=>'<div class="card"><div class="row sp"><b>'+new Date(j.ts).toLocaleString()+'</b><button class="sm" data-act="delJ" data-i2="'+i+'">✕</button></div><div>'+j.s.map(x=>'<span class="badge none" style="margin:2px">'+esc(x)+'</span>').join('')+'</div><p style="margin:8px 0 0">'+esc(j.n)+'</p></div>').join('');
+requestAnimationFrame(()=>{spark('ch1','u',100,15,40,dark()?'#2dd4bf':'#0f766e');spark('ch2','c',3,cl,ch,dark()?'#f9a8d4':'#be185d')})}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function go(x){tab=x;['ov','hi','ca','jo'].forEach(k=>$('t-'+k).classList.toggle('hide',k!=x));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab==x));if(x=='ov')render()}
+function report(){const L=S.readings[0];if(!L){toast('No readings yet.');return}const e=egfr(L.c);$('rBody').textContent='KidneyCare report · '+new Date().toLocaleDateString()+'\nPatient: '+S.name+' · Age '+S.age+' · '+S.sex+'\nLatest: urea '+L.u+' mg/dL, creatinine '+L.c+' mg/dL, eGFR ~'+Math.round(e)+' (stage '+stage(e)[0]+')\nReadings stored: '+S.readings.length+'\n\nRecent readings:\n'+S.readings.slice(0,10).map(r=>new Date(r.ts).toLocaleString()+'  urea '+r.u+'  creat '+r.c).join('\n')+'\n\nSelf-tracked values from a home device. Please confirm with a laboratory test.';$('rM').classList.add('open')}
+async function copy(txt,m){try{await navigator.clipboard.writeText(txt);toast(m)}catch(e){toast('Copy is blocked here. Select the text and copy it manually.')}}
+const acts={music(){toggleMusic()},login:doLogin,create:doCreate,lang(){S.lang=S.lang=='en'?'ar':'en';save();applyI();render()},theme(){S.theme=dark()?'light':'dark';save();applyTheme();render()},font(){S.fs=S.fs>=19?15:S.fs+1;save();applyTheme()},settings(){$('sName').value=S.name;$('sAge').value=S.age;$('sSex').value=S.sex;$('sFl').checked=S.fluid;$('sNo').checked=S.notif;$('sM').classList.add('open')},saveSet(){S.name=$('sName').value||S.name;S.age=+$('sAge').value||45;S.sex=$('sSex').value;S.fluid=$('sFl').checked;S.notif=$('sNo').checked;save();$('uName').textContent=S.name;$('sM').classList.remove('open');render()},report,closeR(){$('rM').classList.remove('open')},copyRep(){copy($('rBody').textContent,'Report copied.')},logout(){S.user=null;save();location.reload()},connect,start:startTest,demo(){if(!conn)setConn(true,'Demo mode');const[u,c]=rnd();receive(u,c)},cdCancel(){endTest(false)},cdSkip(){endTest(true)},csv(){copy('date,urea,creatinine,egfr\n'+S.readings.map(r=>[r.ts,r.u,r.c,Math.round(egfr(r.c))].join(',')).join('\n'),'CSV copied.')},clear(){if(S.readings.length&&confirm('Clear all readings?')){S.readings=[];save();render()}},del(el){S.readings.splice(+el.dataset.i2,1);save();render()},cup(el){const n=+el.dataset.i2;S.water=S.water==n?n-1:n;save();render()},addMed(){const n=$('mN').value.trim();if(!n)return;S.meds.push({n,t:$('mT').value});$('mN').value='';save();render()},delMed(el){S.meds.splice(+el.dataset.i2,1);save();render()},addJ(){const s=[...document.querySelectorAll('[data-sym]:checked')].map(x=>t('sym')[+x.dataset.sym]),n=$('jNote').value.trim();if(!s.length&&!n)return;S.journal.unshift({ts:new Date().toISOString(),s,n});$('jNote').value='';save();render();toast('Entry saved.')},delJ(el){S.journal.splice(+el.dataset.i2,1);save();render()}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&acts[a.dataset.act])acts[a.dataset.act](a);const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
+document.addEventListener('change',e=>{if(e.target.dataset.chk!==undefined){S.checks[e.target.dataset.chk]=e.target.checked;save();$('dN').textContent=Object.values(S.checks).filter(Boolean).length}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('cd').classList.contains('open'))endTest(false)});
+addEventListener('resize',()=>{if(tab=='ov'&&S.user)render()});
+setInterval(()=>{if(!S.user||!S.notif)return;const d=new Date(),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');S.meds.forEach(m=>{if(m.t==hm&&m.fired!==today()+hm){m.fired=today()+hm;save();toast('Time to take: '+m.n)}})},20000);
+let mc=null,mg=null,mt=null,mi=0;
+const CHD=[[57,60,64,69],[53,57,60,65],[60,64,67,72],[55,59,62,67]],PEN=[72,74,76,79,81];
+function mNote(m,t0,dur,vol){const f=440*Math.pow(2,(m-69)/12),g=mc.createGain(),lp=mc.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(5000,f*6),t0);lp.frequency.exponentialRampToValueAtTime(Math.max(400,f*1.5),t0+dur);g.connect(lp);lp.connect(mg);g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);[[1,1],[2,.45],[3,.2],[4,.1]].forEach(([k,a],i)=>{const o=mc.createOscillator(),h=mc.createGain();o.type='sine';o.frequency.value=f*k*(1+.0004*i);h.gain.value=a;o.connect(h);h.connect(g);o.start(t0);o.stop(t0+dur+.1)})}
+function mBar(){const t=mc.currentTime+.1,c=CHD[mi%4],b=1.6;mNote(c[0]-12,t,6,.16);[0,2,1,3].forEach((x,i)=>{if(Math.random()>.2)mNote(c[x],t+i*b+(Math.random()-.5)*.06,5,.09+Math.random()*.04)});if(Math.random()>.4)mNote(PEN[Math.floor(Math.random()*5)],t+b*(1+Math.floor(Math.random()*3))+.8,4,.05);mi++}
+function updM(){document.querySelectorAll('[data-act=music]').forEach(b=>b.textContent=mt?'♪ Music: on':'♪ Music: off')}
+function musicOn(){try{if(!mc){mc=new(window.AudioContext||window.webkitAudioContext)();mg=mc.createGain();mg.gain.value=0;const dry=mc.createGain();dry.gain.value=.8;const cv=mc.createConvolver(),n=mc.sampleRate*3,ib=mc.createBuffer(2,n,mc.sampleRate);for(let c=0;c<2;c++){const a=ib.getChannelData(c);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}cv.buffer=ib;const wet=mc.createGain();wet.gain.value=.45;mg.connect(dry);dry.connect(mc.destination);mg.connect(cv);cv.connect(wet);wet.connect(mc.destination)}mc.resume();mg.gain.cancelScheduledValues(mc.currentTime);mg.gain.setValueAtTime(mg.gain.value,mc.currentTime);mg.gain.linearRampToValueAtTime(1,mc.currentTime+3);if(!mt){mBar();mt=setInterval(mBar,6400)}updM()}catch(e){}}
+function musicOff(){if(!mc)return;mg.gain.cancelScheduledValues(mc.currentTime);mg.gain.setValueAtTime(mg.gain.value,mc.currentTime);mg.gain.linearRampToValueAtTime(0,mc.currentTime+1.5);clearInterval(mt);mt=null;updM()}
+function toggleMusic(){if(mt){S.music=false;musicOff()}else{S.music=true;musicOn()}save()}
+document.addEventListener('pointerdown',e=>{if(S.music&&!mt&&!e.target.closest('[data-act=music]'))musicOn()});
+document.addEventListener('visibilitychange',()=>{if(!mc)return;document.hidden?mc.suspend():(mt&&mc.resume())});
+applyTheme();applyI();if(S.user)enter();updM();
+</script>
+</body>
+</html>
